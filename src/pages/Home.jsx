@@ -1,20 +1,24 @@
 import Navbar from "../components/layout/Navbar";
 import Hero from "../components/Hero";
+import Projects from "../components/Projects";
 
 const Home = () => {
   return (
     <>
+    <div className="home-page">
+
+      <div className="hero-bg hero-bg-1"></div>
+      <div className="hero-bg hero-bg-2"></div>
+      <div className="hero-bg hero-bg-3"></div>
+      <div className="hero-bg hero-bg-4"></div>
+
       <Navbar />
 
       <main>
 
         <Hero />
 
-        <section id="projects">
-          <div className="container">
-            <h2>Projects</h2>
-          </div>
-        </section>
+        <Projects />
 
         <section id="journey">
           <div className="container">
@@ -35,6 +39,7 @@ const Home = () => {
         </section>
 
       </main>
+    </div>
     </>
   );
 };

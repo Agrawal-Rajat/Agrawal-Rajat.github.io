@@ -5,11 +5,13 @@ import {
 } from "react-icons/fa";
 
 import {
-  HiOutlineCodeBracket,
-  HiOutlineCircleStack,
-  HiOutlineChartBar,
-  HiOutlineTrophy,
+    HiOutlineServer,
+    HiOutlineCircleStack,
+    HiOutlineCloud,
+    HiOutlineCpuChip,
 } from "react-icons/hi2";
+
+import { LuFileCode2 } from "react-icons/lu";
 
 import AgrawalImage from "../assets/images/Agrawal.webp";
 
@@ -48,59 +50,37 @@ const Hero = () => {
 
           </div>
 
-          {/* Floating Cards */}
+          {/* =====================================
+              FLOATING TECH ICONS
+          ===================================== */}
 
-          <div className="hero-card card-top-left">
+          <div className="hero-tech tech-top-left">
 
-            <span className="hero-card-title">
-              Clean Code
-            </span>
-
-            <h5>95%</h5>
+              <LuFileCode2 />
 
           </div>
 
-          <div className="hero-card card-bottom-left">
+          <div className="hero-tech tech-bottom-left">
 
-            <span className="hero-card-title">
-              Database Design
-            </span>
-
-            <h5>98%</h5>
-
+              <HiOutlineCircleStack />
 
           </div>
 
-          <div className="hero-card card-top-right">
+          <div className="hero-tech tech-top-right">
 
-
-            <h5>99.9%</h5>
-
-            <span className="hero-card-title">
-              System Uptime
-            </span>
-
-            
+              <HiOutlineServer />
 
           </div>
 
-          <div className="hero-card card-middle-right">
+          <div className="hero-tech tech-middle-right">
 
-            <span className="hero-card-title">
-              Problems Solved
-            </span>
-
-            <h5>250+</h5>
+              <HiOutlineCloud />
 
           </div>
 
-          <div className="hero-card card-bottom-center">
+          <div className="hero-tech tech-bottom-center">
 
-            <span className="hero-card-title">
-              Leadership
-            </span>
-
-            <h5>3</h5>
+              <FaGithub />
 
           </div>
 
