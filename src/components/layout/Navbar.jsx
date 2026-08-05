@@ -1,107 +1,211 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import { HiOutlineBars3, HiOutlineXMark } from "react-icons/hi2";
+
+const navLinks = [
+    { name: "Home", href: "#hero" },
+    { name: "Projects", href: "#projects" },
+    { name: "Journey", href: "#journey" },
+    { name: "About", href: "#about" },
+    { name: "Documents", href: "#documents" },
+];
 
 const Navbar = () => {
 
     const [menuOpen, setMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState("hero");
+
+    /* =====================================
+       Navbar Background on Scroll
+    ===================================== */
+
+    useEffect(() => {
+
+        const handleScroll = () => {
+
+            setScrolled(window.scrollY > 40);
+
+            const sections = document.querySelectorAll("section");
+
+            let current = "hero";
+
+            sections.forEach((section) => {
+
+                const top = section.offsetTop - 120;
+                const height = section.offsetHeight;
+
+                if (
+                    window.scrollY >= top &&
+                    window.scrollY < top + height
+                ) {
+                    current = section.id;
+                }
+
+            });
+
+            setActiveSection(current);
+
+        };
+
+        handleScroll();
+
+        window.addEventListener("scroll", handleScroll);
+
+        return () =>
+            window.removeEventListener("scroll", handleScroll);
+
+    }, []);
+
+    /* =====================================
+       Close Mobile Menu on Resize
+    ===================================== */
+
+    useEffect(() => {
+
+        const handleResize = () => {
+
+            if (window.innerWidth > 992) {
+
+                setMenuOpen(false);
+
+            }
+
+        };
+
+        window.addEventListener("resize", handleResize);
+
+        return () =>
+            window.removeEventListener("resize", handleResize);
+
+    }, []);
 
     const closeMenu = () => {
+
         setMenuOpen(false);
+
     };
 
     return (
 
-        <header className="navbar">
+        <header
+            className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}
+        >
 
             <div className="container navbar-container">
 
-                {/* ===============================
+                {/* =========================
                     LOGO
-                ================================ */}
+                ========================= */}
 
                 <a
                     href="#hero"
                     className="navbar-logo"
                     onClick={closeMenu}
                 >
+
                     Portfolio<span>.io</span>
+
                 </a>
 
+                {/* =========================
+                    Desktop Navigation
+                ========================= */}
 
-                {/* ===============================
-                    NAVIGATION
-                ================================ */}
+                <nav className="navbar-desktop">
 
-                <nav
-                    className={`navbar-links ${
-                        menuOpen ? "active" : ""
-                    }`}
-                >
+                    <ul className="navbar-links">
 
-                    <a
-                        href="#hero"
-                        className="navbar-link"
-                        onClick={closeMenu}
-                    >
-                        Home
-                    </a>
+                        {navLinks.map((link) => (
 
-                    <a
-                        href="#projects"
-                        className="navbar-link"
-                        onClick={closeMenu}
-                    >
-                        Projects
-                    </a>
+                            <li key={link.href}>
 
-                    <a
-                        href="#journey"
-                        className="navbar-link"
-                        onClick={closeMenu}
-                    >
-                        Journey
-                    </a>
+                                <a
+                                    href={link.href}
+                                    className={
+                                        activeSection ===
+                                        link.href.substring(1)
+                                            ? "active"
+                                            : ""
+                                    }
+                                >
 
-                    <a
-                        href="#about"
-                        className="navbar-link"
-                        onClick={closeMenu}
-                    >
-                        About
-                    </a>
+                                    {link.name}
 
-                    <a
-                        href="#documents"
-                        className="navbar-link"
-                        onClick={closeMenu}
-                    >
-                        Documents
-                    </a>
+                                </a>
+
+                            </li>
+
+                        ))}
+
+                    </ul>
 
                 </nav>
 
-
-                {/* ===============================
-                    MOBILE MENU BUTTON
-                ================================ */}
+                {/* =========================
+                    Mobile Toggle
+                ========================= */}
 
                 <button
-                    className={`menu-toggle ${
-                        menuOpen ? "active" : ""
-                    }`}
+                    className="navbar-toggle"
                     onClick={() =>
                         setMenuOpen(!menuOpen)
                     }
-                    aria-label="Toggle Navigation"
+                    aria-label="Toggle navigation"
                     aria-expanded={menuOpen}
                 >
 
-                    <span></span>
-                    <span></span>
-                    <span></span>
+                    {menuOpen ? (
+
+                        <HiOutlineXMark />
+
+                    ) : (
+
+                        <HiOutlineBars3 />
+
+                    )}
 
                 </button>
 
             </div>
+
+            {/* =========================
+                Mobile Menu
+            ========================= */}
+
+            <nav
+                className={`mobile-menu ${
+                    menuOpen ? "mobile-menu-open" : ""
+                }`}
+            >
+
+                <ul>
+
+                    {navLinks.map((link) => (
+
+                        <li key={link.href}>
+
+                            <a
+                                href={link.href}
+                                onClick={closeMenu}
+                                className={
+                                    activeSection ===
+                                    link.href.substring(1)
+                                        ? "active"
+                                        : ""
+                                }
+                            >
+
+                                {link.name}
+
+                            </a>
+
+                        </li>
+
+                    ))}
+
+                </ul>
+
+            </nav>
 
         </header>
 
